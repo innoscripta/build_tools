@@ -1,0 +1,9 @@
+variables:
+  GIT_SUBMODULE_STRATEGY: recursive
+
+include:
+  - 'https://git.innoscripta.com/api/v4/projects/${CICD_REPO_PROJECT_ID}/repository/files/ci-files%2Fdevelopment.gitlab-ci.yml/raw?ref=${CICD_REPO_PROJECT_REF}&private_token=${SERVICE_GITLAB_TOKEN}&.yml'
+
+
+stages:
+  - deploy
