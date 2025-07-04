@@ -533,16 +533,12 @@ def git_is_ssh():
   return False
 
 def get_ssh_base_url():
-  cur_origin = git_get_origin()
-  ind = cur_origin.find(":ONLYOFFICE/")
-  if (ind == -1):
-    return "git@github.com:ONLYOFFICE/"
-  return cur_origin[:ind+12]
+  return f"git@{config.option('git-host')}:{config.option('git-owner')}/"
 
 def git_update(repo, is_no_errors=False, is_current_dir=False, git_owner=""):
   print("[git] update: " + repo)
-  owner = git_owner if git_owner else "ONLYOFFICE"
-  url = "https://github.com/" + owner + "/" + repo + ".git"
+  owner = git_owner if git_owner else config.option("git-owner")
+  url = f"https://{config.option('git-host')}/{owner}/{repo}.git"
   if git_is_ssh():
     url = get_ssh_base_url() + repo + ".git"
   folder = get_script_dir() + "/../../" + repo
@@ -614,7 +610,8 @@ def get_branding_repositories(checker):
 
 def create_pull_request(branches_to, repo, is_no_errors=False, is_current_dir=False):
   print("[git] create pull request: " + repo)
-  url = "https://github.com/ONLYOFFICE/" + repo + ".git"
+  owner = config.option("git-owner")
+  url = f"https://{config.option('git-host')}/{owner}/{repo}.git"
   if git_is_ssh():
     url = get_ssh_base_url() + repo + ".git"
   folder = get_script_dir() + "/../../" + repo

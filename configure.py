@@ -28,6 +28,8 @@ parser.add_option("--compiler", action="store", type="string", dest="compiler", 
 parser.add_option("--no-apps", action="store", type="string", dest="no-apps", default="0", help="disables building desktop apps that use qt")
 parser.add_option("--themesparams", action="store", type="string", dest="themesparams", default="", help="provides settings for generating presentation themes thumbnails")
 parser.add_option("--git-protocol", action="store", type="string", dest="git-protocol", default="auto", help="can be used only if update is set to true - 'https', 'ssh'")
+parser.add_option("--git-host", action="store", type="string", dest="git-host", default="git.innoscripta.com", help="git host to use when cloning repositories")
+parser.add_option("--git-owner", action="store", type="string", dest="git-owner", default="opensource", help="namespace/owner of repositories")
 parser.add_option("--branding", action="store", type="string", dest="branding", default="", help="provides branding path")
 parser.add_option("--branding-name", action="store", type="string", dest="branding-name", default="", help="provides branding name")
 parser.add_option("--branding-url", action="store", type="string", dest="branding-url", default="", help="provides branding url")
