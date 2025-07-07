@@ -18,13 +18,6 @@ def parse():
     configOptions[k] = v
     os.environ["OO_" + k.upper().replace("-", "_")] = v
 
-  if not "git-host" in configOptions:
-    configOptions["git-host"] = "git.innoscripta.com"
-    os.environ["OO_GIT_HOST"] = configOptions["git-host"]
-  if not "git-owner" in configOptions:
-    configOptions["git-owner"] = "opensource"
-    os.environ["OO_GIT_OWNER"] = configOptions["git-owner"]
-
   # export options
   global options
   options = configOptions
