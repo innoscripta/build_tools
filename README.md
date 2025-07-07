@@ -28,7 +28,7 @@ sudo apt-get install -y python
 1. Clone the build_tools repository:
 
     ```bash
-    git clone https://git.innoscripta.com/opensource/build_tools.git
+    git clone https://github.com/ONLYOFFICE/build_tools.git
     ```
 
 2. Go to the `build_tools/tools/linux` directory:
@@ -42,14 +42,6 @@ sudo apt-get install -y python
     ```bash
     ./automate.py
     ```
-
-If your sources are hosted on a different GitLab instance or under a custom owner,
-run `configure.py` with the `--git-host` and `--git-owner` options before launching
-`automate.py`:
-
-```bash
-python ../configure.py --git-host git.example.com --git-owner mygroup
-```
 
 If you run the script without any parameters this allows to build **ONLYOFFICE
 Document Server**, **Document Builder** and **Desktop Editors**.
