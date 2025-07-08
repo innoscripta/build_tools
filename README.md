@@ -264,3 +264,4 @@ allow to run foreground processes in background mode.
     NODE_CONFIG_DIR=$PWD/../Common/config \
     ./docservice
     ```
+
