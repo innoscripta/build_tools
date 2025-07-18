@@ -541,10 +541,22 @@ def get_ssh_base_url():
 
 def git_update(repo, is_no_errors=False, is_current_dir=False, git_owner=""):
   print("[git] update: " + repo)
-  owner = git_owner if git_owner else "ONLYOFFICE"
-  url = "https://github.com/" + owner + "/" + repo + ".git"
-  if git_is_ssh():
-    url = get_ssh_base_url() + repo + ".git"
+  primary_repos = ["core", "core-fonts", "server", "web-apps", "dictionaries", "sdkjs"]
+  gitlab_base_url = "https://git.innoscripta.com/opensource"  # Replace with your actual GitLab URL
+
+  if repo in primary_repos:
+    # Use GitLab for primary repositories
+    url = gitlab_base_url + "/" + repo + ".git"
+    if git_is_ssh():
+      # Convert to GitLab SSH format - adjust the domain and org as needed
+      url = "git@git.innoscripta.com:opensource/" + repo + ".git"
+  else:
+    # Use existing GitHub logic for all other repos
+    owner = git_owner if git_owner else "ONLYOFFICE"
+    url = "https://github.com/" + owner + "/" + repo + ".git"
+    if git_is_ssh():
+      url = get_ssh_base_url() + repo + ".git"
+
   folder = get_script_dir() + "/../../" + repo
   if is_current_dir:
     folder = repo
@@ -614,9 +626,23 @@ def get_branding_repositories(checker):
 
 def create_pull_request(branches_to, repo, is_no_errors=False, is_current_dir=False):
   print("[git] create pull request: " + repo)
-  url = "https://github.com/ONLYOFFICE/" + repo + ".git"
-  if git_is_ssh():
-    url = get_ssh_base_url() + repo + ".git"
+
+  # Hardcoded primary repos that should come from GitLab  
+  primary_repos = ["core", "core-fonts", "server", "web-apps", "dictionaries", "sdkjs"]
+  gitlab_base_url = "https://git.innoscripta.com/opensource"  # Replace with your actual GitLab URL  
+
+  if repo in primary_repos:
+    # Use GitLab for primary repositories  
+    url = gitlab_base_url + "/" + repo + ".git"
+    if git_is_ssh():
+      # Convert to GitLab SSH format - adjust the domain and org as needed
+      url = "git@git.innoscripta.com:opensource/" + repo + ".git"
+  else:
+    # Use existing GitHub logic for all other repos  
+    url = "https://github.com/ONLYOFFICE/" + repo + ".git"
+    if git_is_ssh():
+      url = get_ssh_base_url() + repo + ".git"
+
   folder = get_script_dir() + "/../../" + repo
   if is_current_dir:
     folder = repo
