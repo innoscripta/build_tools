@@ -7,6 +7,39 @@ import base
 import os
 import subprocess
 
+def add_headers_above_first_include(file_paths, headers_to_add):
+  for file_path in file_paths:
+    try:
+      # Read the original file
+      with open(file_path, 'r') as f:
+        lines = f.readlines()
+
+      # Find the first #include line
+      first_include_pos = -1
+      for i, line in enumerate(lines):
+        if line.strip().startswith("#include"):
+          first_include_pos = i
+          break
+
+      if first_include_pos == -1:
+        print(f"No #include found in {file_path}, skipping...")
+        continue
+
+      # Insert the new headers before the first #include
+      # Add newline to each header and an extra empty line after
+      new_lines = (lines[:first_include_pos] +
+                   [h + '\n' for h in headers_to_add] +
+                   lines[first_include_pos:])
+
+      # Write the modified content back to the file
+      with open(file_path, 'w') as f:
+        f.writelines(new_lines)
+
+      print(f"Successfully updated {file_path}")
+
+    except Exception as e:
+      print(f"Error processing {file_path}: {str(e)}")
+
 def change_bootstrap():
   base.move_file("./depot_tools/bootstrap/manifest.txt", "./depot_tools/bootstrap/manifest.txt.bak")
   content = "# changed by build_tools\n\n"
@@ -146,6 +179,23 @@ def make():
     base.cmd("./depot_tools/gclient", ["sync", "-r", v8_branch_version], True)
     base.cmd("gclient", ["sync", "--force"], True)
     base.copy_dir("./v8/third_party_new/ninja", "./v8/third_party/ninja")
+
+  v8_root = os.path.join(os.getcwd(), "v8")
+
+  # Apply your header modifications
+  v8_source_files = [
+    os.path.join(v8_root, "src", "base", "macros.h"),
+    os.path.join(v8_root, "src", "base", "logging.h"),
+    os.path.join(v8_root, "src", "inspector", "v8-string-conversions.h"),
+    os.path.join(v8_root, "src", "base", "vlq-base64.h")
+  ]
+  headers_to_add = [
+    "#include <cstdint>",
+    "#include <cstddef>"
+  ]
+
+  print("Injecting custom headers into V8 source files...")
+  add_headers_above_first_include(v8_source_files, headers_to_add)
 
   if ("windows" == base.host_platform()):
     base.replaceInFile("v8/build/config/win/BUILD.gn", ":static_crt", ":dynamic_crt")
