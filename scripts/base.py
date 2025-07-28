@@ -541,14 +541,14 @@ def get_ssh_base_url():
 
 def git_update(repo, is_no_errors=False, is_current_dir=False, git_owner=""):
   print("[git] update: " + repo)
-  primary_repos = ["core", "core-fonts", "server", "web-apps", "dictionaries", "sdkjs"]
-  gitlab_base_url = "https://git.innoscripta.com/opensource"  # Replace with your actual GitLab URL
+  primary_repos = ["core", "server", "web-apps", "sdkjs"]
+  gitlab_base_url = "https://git.innoscripta.com/opensource" 
 
   if repo in primary_repos:
     # Use GitLab for primary repositories
     url = gitlab_base_url + "/" + repo + ".git"
     if git_is_ssh():
-      # Convert to GitLab SSH format - adjust the domain and org as needed
+      # Convert to GitLab SSH format
       url = "git@git.innoscripta.com:opensource/" + repo + ".git"
   else:
     # Use existing GitHub logic for all other repos
@@ -628,14 +628,14 @@ def create_pull_request(branches_to, repo, is_no_errors=False, is_current_dir=Fa
   print("[git] create pull request: " + repo)
 
   # Hardcoded primary repos that should come from GitLab  
-  primary_repos = ["core", "core-fonts", "server", "web-apps", "dictionaries", "sdkjs"]
-  gitlab_base_url = "https://git.innoscripta.com/opensource"  # Replace with your actual GitLab URL  
+  primary_repos = ["core", "server", "web-apps", "sdkjs"]
+  gitlab_base_url = "https://git.innoscripta.com/opensource"  
 
   if repo in primary_repos:
     # Use GitLab for primary repositories  
     url = gitlab_base_url + "/" + repo + ".git"
     if git_is_ssh():
-      # Convert to GitLab SSH format - adjust the domain and org as needed
+      # Convert to GitLab SSH format
       url = "git@git.innoscripta.com:opensource/" + repo + ".git"
   else:
     # Use existing GitHub logic for all other repos  
