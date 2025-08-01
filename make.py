@@ -18,6 +18,7 @@ import deploy
 import make_common
 import develop
 import argparse
+from innoscripta_build_config import SKIP_REPOS
 
 base.check_python()
 
@@ -82,7 +83,8 @@ if ("1" == base.get_env("OO_ONLY_BUILD_JS")):
 #base.check_tools()
 
 # core 3rdParty
-make_common.make()
+if '3p' not in SKIP_REPOS:
+    make_common.make()
 
 # build updmodule for desktop (only for windows version)
 if config.check_option("module", "desktop"):
@@ -96,13 +98,15 @@ if config.check_option("module", "desktop"):
     base.set_env("DESKTOP_URL_INSTALL_DEV_CHANNEL", "https://download.onlyoffice.com/install/desktop/editors/windows/onlyoffice/onlineinstallerdev/<file>")
 
 # build
-build_sln.make()
+if 'core' not in SKIP_REPOS:
+    build_sln.make()
 
 # js
 build_js.make()
 
 #server
-build_server.make()
+if 'server' not in SKIP_REPOS:
+    build_server.make()
 
 # deploy
 deploy.make()
