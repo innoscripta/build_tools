@@ -15,5 +15,5 @@ Usage:
 This improves developer productivity by reducing unnecessary build steps during active development.
 """
 
-# SKIP_REPOS = []
-SKIP_REPOS = ['server', 'core', '3p']
+SKIP_REPOS = []
+# SKIP_REPOS = ['server', 'core', '3p']
