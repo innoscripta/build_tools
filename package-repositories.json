@@ -1,0 +1,62 @@
+[
+  {
+    "name": "core",
+    "checkoutSource": "master",
+    "source": "http://git.innoscripta.com/opensource"
+  },
+  {
+    "name": "sdkjs",
+    "checkoutSource": "master",
+    "source": "http://git.innoscripta.com/opensource"
+  },
+  {
+    "name": "server",
+    "checkoutSource": "master",
+    "source": "http://git.innoscripta.com/opensource"
+  },
+  {
+    "name": "web-apps",
+    "checkoutSource": "master",
+    "source": "http://git.innoscripta.com/opensource"
+  },
+  {
+    "name": "core-fonts",
+    "checkoutSource": "v99.99.99.4315",
+    "source": "http://github.com/ONLYOFFICE"
+  },
+  {
+    "name": "desktop-apps",
+    "checkoutSource": "v9.0.4.54",
+    "source": "http://github.com/ONLYOFFICE"
+  },
+  {
+    "name": "desktop-sdk",
+    "checkoutSource": "v9.0.4.54",
+    "source": "http://github.com/ONLYOFFICE"
+  },
+  {
+    "name": "dictionaries",
+    "checkoutSource": "v99.99.99.4315",
+    "source": "http://github.com/ONLYOFFICE"
+  },
+  {
+    "name": "document-server-integration",
+    "checkoutSource": "v9.0.4.54",
+    "source": "http://github.com/ONLYOFFICE"
+  },
+  {
+    "name": "document-templates",
+    "checkoutSource": "v99.99.99.4315",
+    "source": "http://github.com/ONLYOFFICE"
+  },
+  {
+    "name": "onlyoffice.github.io",
+    "checkoutSource": "v0.0.4",
+    "source": "http://github.com/ONLYOFFICE"
+  },
+  {
+    "name": "sdkjs-forms",
+    "checkoutSource": "v99.99.99.4315",
+    "source": "http://github.com/ONLYOFFICE"
+  }
+]
