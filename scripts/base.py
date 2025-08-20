@@ -563,6 +563,7 @@ def get_ssh_base_url():
 def git_update(repo, is_no_errors=False, is_current_dir=False, git_owner=""):
   print("[git] update: " + repo)
   url = get_repo_url(repo, git_owner)
+
   folder = get_script_dir() + "/../../" + repo
   if is_current_dir:
     folder = repo
@@ -576,10 +577,22 @@ def git_update(repo, is_no_errors=False, is_current_dir=False, git_owner=""):
   os.chdir(folder)
   cmd("git", ["fetch"], False if ("1" != config.option("update-light")) else True)
   if is_not_exit or ("1" != config.option("update-light")):
-    retCheckout = cmd("git", ["checkout", "-f", config.option("branch")], True)
+    # region Innoscripta custom build
+    if ("1" == config.option("build-snapshot")):
+      print("Innoscripta Build: Building from snapshot for repo: ", repo)
+      repo_branches = get_package_repositories_branches()
+      if repo in repo_branches:
+        print("Innoscripta Build: Custom tag present. Building from snapshot for repo: ", repo, " with tag: ", repo_branches[repo])
+        retCheckout = cmd("git", ["checkout", "-f", repo_branches[repo]], True)
+      else:
+        print("Innoscripta Build: Custom tag not present. Building from config branch for repo: ", repo, " with branch: ", config.option("branch"))
+        retCheckout = cmd("git", ["checkout", "-f", config.option("branch")], True)
+    # endregion
+    else:
+      retCheckout = cmd("git", ["checkout", "-f", config.option("branch")], True)
     if (retCheckout != 0):
-      print("branch does not exist...")
-      print("switching to master...")
+      print("branch does not exist for repo: ", repo)
+      print("switching to master for repo: ", repo)
       cmd("git", ["checkout", "-f", "master"])
     cmd("git", ["submodule", "update", "--init", "--recursive"], True)
   if (0 != config.option("branch").find("tags/")):
@@ -633,6 +646,7 @@ def get_branding_repositories(checker):
 def create_pull_request(branches_to, repo, is_no_errors=False, is_current_dir=False):
   print("[git] create pull request: " + repo)
   url = get_repo_url(repo, "")
+
   folder = get_script_dir() + "/../../" + repo
   if is_current_dir:
     folder = repo
@@ -1891,3 +1905,28 @@ def setup_local_qmake(dir_qmake):
   dir_base = os.path.dirname(dir_qmake)
   writeFile(dir_base + "/onlyoffice_qt.conf", "Prefix = " + dir_base)  
   return
+
+def get_package_repositories_branches():
+  """
+  Load package-repositories.json file and return a dictionary mapping
+  repository names to their corresponding checkoutSource branches.
+
+  Returns:
+      dict: Dictionary with repo names as keys and checkout branches as values,
+            or empty dict if file doesn't exist or can't be read.
+  """
+  repo_branches = {}
+  package_repos_path = get_script_dir() + "/../package-repositories.json"
+
+  if is_file(package_repos_path):
+    try:
+      import json
+      with open(package_repos_path, "r") as file:
+        package_repos = json.load(file)
+        for package in package_repos:
+          if "name" in package and "checkoutSource" in package and "source" in package:
+            repo_branches[package["name"]] = package["checkoutSource"]
+    except Exception as e:
+      print("[ERROR] Failed to parse package-repositories.json: " + str(e))
+
+  return repo_branches
