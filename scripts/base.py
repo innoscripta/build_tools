@@ -16,6 +16,8 @@ import json
 
 __file__script__path__ = os.path.dirname( os.path.realpath(__file__))
 
+STRING_PTG_PARSER_PATH = "MsBinaryFile/XlsFile/Format/Logic/Biff_structures/StringPtgParser.cpp"
+
 # common functions --------------------------------------
 def get_script_dir(file=""):
   test_file = file
@@ -598,6 +600,8 @@ def git_update(repo, is_no_errors=False, is_current_dir=False, git_owner=""):
   if (0 != config.option("branch").find("tags/")):
     cmd("git", ["pull"], False if ("1" != config.option("update-light")) else True)
     cmd("git", ["submodule", "update", "--recursive", "--remote"], True)
+  if (repo == "core"):
+    remove_pragma_regions(os.path.join(folder, STRING_PTG_PARSER_PATH))
   os.chdir(old_cur)
   return
 
@@ -671,7 +675,8 @@ def create_pull_request(branches_to, repo, is_no_errors=False, is_current_dir=Fa
         cmd("git", ["merge", "--abort"], is_no_errors)
       else:
         cmd("git", ["push"], is_no_errors)
-      
+  if (repo == "core"):
+    remove_pragma_regions(os.path.join(folder, STRING_PTG_PARSER_PATH))
   os.chdir(old_cur)
   return
 
@@ -1930,3 +1935,12 @@ def get_package_repositories_branches():
       print("[ERROR] Failed to parse package-repositories.json: " + str(e))
 
   return repo_branches
+
+def remove_pragma_regions(file_path):
+  print(f"Innoscripta build: Replacing pragma region/endregion directives in file: {file_path}")
+  with open(file_path, 'r') as f:
+    lines = [line for line in f if
+             not line.strip().startswith('#pragma region') and not line.strip().startswith('#pragma endregion')]
+  with open(file_path, 'w') as f:
+    f.writelines(lines)
+  print(f"Innoscripta build: Successfully removed #pragma region and #pragma endregion from {file_path}")
