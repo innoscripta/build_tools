@@ -6,8 +6,8 @@ include:
 
 
 stages:
-  - deploy
   - scan
+  - deploy
 
 secret_detection:
   stage: scan
