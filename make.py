@@ -85,7 +85,7 @@ if ("1" == base.get_env("OO_ONLY_BUILD_JS")):
 # core 3rdParty
 if '3p' not in SKIP_REPOS:
     print("-------------------------------------------")
-    print("innoscripta build: building 3p dependencies")
+    print("OpenSource OnlyOffice build: building 3p dependencies")
     print("-------------------------------------------")
     make_common.make()
 
@@ -103,20 +103,20 @@ if config.check_option("module", "desktop"):
 # build
 if 'core' not in SKIP_REPOS:
     print("-------------------------------------------")
-    print("innoscripta build: building 'core'")
+    print("OpenSource OnlyOffice build: building 'core'")
     print("-------------------------------------------")
     build_sln.make()
 
 # js
 print("-------------------------------------------")
-print("innoscripta build: building 'web-apps + sdkjs'")
+print("OpenSource OnlyOffice build: building 'web-apps + sdkjs'")
 print("-------------------------------------------")
 build_js.make()
 
 #server
 if 'server' not in SKIP_REPOS:
     print("-------------------------------------------")
-    print("innoscripta build: building 'server'")
+    print("OpenSource OnlyOffice build: building 'server'")
     print("-------------------------------------------")
     build_server.make()
 

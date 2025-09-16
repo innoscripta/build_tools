@@ -111,10 +111,10 @@ build_tools_params = ["--branch", branch,
                       "--qt-dir", os.getcwd() + "/qt_build/Qt-5.9.9"] + params
 
 print("---------------------------------------------")
-print("innoscripta build: calling configure.py")
+print("OpenSource OnlyOffice build: calling configure.py")
 print("---------------------------------------------")
 base.cmd_in_dir("../..", "./configure.py", build_tools_params)
 print("---------------------------------------------")
-print("innoscripta build: calling make.py")
+print("OpenSource OnlyOffice build: calling make.py")
 print("---------------------------------------------")
 base.cmd_in_dir("../..", "./make.py")

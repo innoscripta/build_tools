@@ -579,15 +579,15 @@ def git_update(repo, is_no_errors=False, is_current_dir=False, git_owner=""):
   os.chdir(folder)
   cmd("git", ["fetch"], False if ("1" != config.option("update-light")) else True)
   if is_not_exit or ("1" != config.option("update-light")):
-    # region Innoscripta custom build
+    # region OpenSource OnlyOffice custom snapshot build
     if ("1" == config.option("build-snapshot")):
-      print("Innoscripta Build: Building from snapshot for repo: ", repo)
+      print("OpenSource OnlyOffice build: Building from snapshot for repo: ", repo)
       repo_branches = get_package_repositories_branches()
       if repo in repo_branches:
-        print("Innoscripta Build: Custom tag present. Building from snapshot for repo: ", repo, " with tag: ", repo_branches[repo])
+        print("OpenSource OnlyOffice build: Custom tag present. Building from snapshot for repo: ", repo, " with tag: ", repo_branches[repo])
         retCheckout = cmd("git", ["checkout", "-f", repo_branches[repo]], True)
       else:
-        print("Innoscripta Build: Custom tag not present. Building from config branch for repo: ", repo, " with branch: ", config.option("branch"))
+        print("OpenSource OnlyOffice build: Custom tag not present. Building from config branch for repo: ", repo, " with branch: ", config.option("branch"))
         retCheckout = cmd("git", ["checkout", "-f", config.option("branch")], True)
     # endregion
     else:
@@ -1943,10 +1943,10 @@ This function accepts an array of file_paths.
 """
 def remove_pragma_regions(file_paths):
   for file_path in file_paths:
-    print(f"Innoscripta build: Replacing pragma region/endregion directives in file: {file_path}")
+    print(f"OpenSource OnlyOffice build: Replacing pragma region/endregion directives in file: {file_path}")
     with open(file_path, 'r') as f:
       lines = [line for line in f if
               not line.strip().startswith('#pragma region') and not line.strip().startswith('#pragma endregion')]
     with open(file_path, 'w') as f:
       f.writelines(lines)
-    print(f"Innoscripta build: Successfully removed #pragma region and #pragma endregion from {file_path}")
+    print(f"OpenSource OnlyOffice build: Successfully removed #pragma region and #pragma endregion from {file_path}")
