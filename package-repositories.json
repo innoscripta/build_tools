@@ -2,22 +2,22 @@
   {
     "name": "core",
     "checkoutSource": "master",
-    "source": "http://git.innoscripta.com/opensource"
+    "source": "git@git.innoscripta.com:opensource/"
   },
   {
     "name": "sdkjs",
     "checkoutSource": "master",
-    "source": "http://git.innoscripta.com/opensource"
+    "source": "git@git.innoscripta.com:opensource/"
   },
   {
     "name": "server",
     "checkoutSource": "master",
-    "source": "http://git.innoscripta.com/opensource"
+    "source": "git@git.innoscripta.com:opensource/"
   },
   {
     "name": "web-apps",
     "checkoutSource": "master",
-    "source": "http://git.innoscripta.com/opensource"
+    "source": "git@git.innoscripta.com:opensource/"
   },
   {
     "name": "core-fonts",

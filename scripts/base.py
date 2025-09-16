@@ -564,7 +564,9 @@ def get_ssh_base_url():
 
 def git_update(repo, is_no_errors=False, is_current_dir=False, git_owner=""):
   print("[git] update: " + repo)
-  url = get_repo_url(repo, git_owner)
+  repo_url_branches = get_package_repositories_url_branches()
+  url = repo_url_branches[repo]["source"] + repo + ".git"
+  print("[git] Uri for Repo Update: " + url)
 
   folder = get_script_dir() + "/../../" + repo
   if is_current_dir:
@@ -582,13 +584,12 @@ def git_update(repo, is_no_errors=False, is_current_dir=False, git_owner=""):
     # region OpenSource OnlyOffice custom snapshot build
     if ("1" == config.option("build-snapshot")):
       print("OpenSource OnlyOffice build: Building from snapshot for repo: ", repo)
-      repo_branches = get_package_repositories_branches()
-      if repo in repo_branches:
-        print("OpenSource OnlyOffice build: Custom tag present. Building from snapshot for repo: ", repo, " with tag: ", repo_branches[repo])
-        retCheckout = cmd("git", ["checkout", "-f", repo_branches[repo]], True)
+      if repo in repo_url_branches:
+        print("OpenSource OnlyOffice build: Custom tag present. Building from snapshot for repo: ", repo, " with tag: ", repo_url_branches[repo]["checkoutSource"])
+        retCheckout = cmd("git", ["checkout", "-f", repo_url_branches[repo]["checkoutSource"]], True)
       else:
         print("OpenSource OnlyOffice build: Custom tag not present. Building from config branch for repo: ", repo, " with branch: ", config.option("branch"))
-        retCheckout = cmd("git", ["checkout", "-f", config.option("branch")], True)
+        retCheckout = cmd("git", ["checkout", "-f", config.option("branch")[""]], True)
     # endregion
     else:
       retCheckout = cmd("git", ["checkout", "-f", config.option("branch")], True)
@@ -649,7 +650,9 @@ def get_branding_repositories(checker):
 
 def create_pull_request(branches_to, repo, is_no_errors=False, is_current_dir=False):
   print("[git] create pull request: " + repo)
-  url = get_repo_url(repo, "")
+  repo_url_branches = get_package_repositories_url_branches()
+  url = repo_url_branches[repo]["source"] + repo + ".git"
+  print("[git] Uri for Pull Request Repo: " + url)
 
   folder = get_script_dir() + "/../../" + repo
   if is_current_dir:
@@ -679,25 +682,6 @@ def create_pull_request(branches_to, repo, is_no_errors=False, is_current_dir=Fa
     remove_pragma_regions([os.path.join(folder, STRING_PTG_PARSER_PATH)])
   os.chdir(old_cur)
   return
-
-def get_repo_url(repo, git_owner=""):
-  primary_repos = ["core", "server", "web-apps", "sdkjs"]
-  gitlab_base_url = "https://git.innoscripta.com/opensource"
-
-  if repo in primary_repos:
-    # Use GitLab for primary repositories
-    url = gitlab_base_url + "/" + repo + ".git"
-    if git_is_ssh():
-      # Convert to GitLab SSH format
-      url = "git@git.innoscripta.com:opensource/" + repo + ".git"
-  else:
-    # Use existing GitHub logic for all other repos
-    owner = git_owner if git_owner else "ONLYOFFICE"
-    url = "https://github.com/" + owner + "/" + repo + ".git"
-    if git_is_ssh():
-      url = get_ssh_base_url() + repo + ".git"
-
-  return url
 
 def update_repositories(repositories):
   for repo in repositories:
@@ -1911,14 +1895,14 @@ def setup_local_qmake(dir_qmake):
   writeFile(dir_base + "/onlyoffice_qt.conf", "Prefix = " + dir_base)  
   return
 
-def get_package_repositories_branches():
+def get_package_repositories_url_branches():
   """
   Load package-repositories.json file and return a dictionary mapping
   repository names to their corresponding checkoutSource branches.
 
   Returns:
-      dict: Dictionary with repo names as keys and checkout branches as values,
-            or empty dict if file doesn't exist or can't be read.
+      dict: Dictionary with repo names as keys and dict values containing
+            checkoutSource and source, or empty dict if file doesn't exist or can't be read.
   """
   repo_branches = {}
   package_repos_path = get_script_dir() + "/../package-repositories.json"
@@ -1930,7 +1914,11 @@ def get_package_repositories_branches():
         package_repos = json.load(file)
         for package in package_repos:
           if "name" in package and "checkoutSource" in package and "source" in package:
-            repo_branches[package["name"]] = package["checkoutSource"]
+            # Return both checkoutSource and source as dictionary instead of just checkoutSource
+            repo_branches[package["name"]] = {
+              "checkoutSource": package["checkoutSource"],
+              "source": package["source"]
+            }
     except Exception as e:
       print("[ERROR] Failed to parse package-repositories.json: " + str(e))
 
