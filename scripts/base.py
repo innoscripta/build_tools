@@ -589,7 +589,7 @@ def git_update(repo, is_no_errors=False, is_current_dir=False, git_owner=""):
         retCheckout = cmd("git", ["checkout", "-f", repo_url_branches[repo]["checkoutSource"]], True)
       else:
         print("OpenSource OnlyOffice build: Custom tag not present. Building from config branch for repo: ", repo, " with branch: ", config.option("branch"))
-        retCheckout = cmd("git", ["checkout", "-f", config.option("branch")[""]], True)
+        retCheckout = cmd("git", ["checkout", "-f", config.option("branch")], True)
     # endregion
     else:
       retCheckout = cmd("git", ["checkout", "-f", config.option("branch")], True)
