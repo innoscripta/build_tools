@@ -32,3 +32,32 @@ secret_detection:
       - gl-secret-detection-report.json
     when: always
   allow_failure: false
+
+check_env_files:
+  stage: scan
+  image: alpine:latest
+  rules:
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "opensource-release"
+  script:
+    - echo "Checking for prohibited .env files targeting opensource-release branch..."
+    - echo "Current directory contents:"
+    - ls -la
+    - echo "Looking for .env files..."
+    - find . -name ".env*" -type f || echo "No .env files found by find command"
+    - echo "Filtering out .env.example files..."
+    - ENV_FILES=$(find . -name ".env*" -type f | grep -v "\.env\.example$" || true)
+    - echo "ENV_FILES variable contains:"
+    - echo "$ENV_FILES"
+    - |
+      if [ -n "$ENV_FILES" ]; then
+        echo "❌ ERROR: Environment files are not allowed when merging to opensource-release branch!"
+        echo "Found the following prohibited files:"
+        echo "$ENV_FILES"
+        echo ""
+        echo "Please remove these files before merging to opensource-release"
+        echo "Only .env.example files are permitted."
+        exit 1
+      else
+        echo "✅ No prohibited environment files found"
+      fi
+  allow_failure: false
