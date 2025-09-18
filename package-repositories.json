@@ -1,23 +1,23 @@
 [
   {
     "name": "core",
-    "checkoutSource": "master",
-    "source": "git@git.innoscripta.com:opensource/"
+    "checkoutSource": "v9.0.4.54",
+    "source": "http://github.com/ONLYOFFICE/"
   },
   {
     "name": "sdkjs",
-    "checkoutSource": "master",
-    "source": "git@git.innoscripta.com:opensource/"
+    "checkoutSource": "v9.0.4.54",
+    "source": "http://github.com/ONLYOFFICE/"
   },
   {
     "name": "server",
-    "checkoutSource": "master",
-    "source": "git@git.innoscripta.com:opensource/"
+    "checkoutSource": "v9.0.4.54",
+    "source": "http://github.com/ONLYOFFICE/"
   },
   {
     "name": "web-apps",
-    "checkoutSource": "master",
-    "source": "git@git.innoscripta.com:opensource/"
+    "checkoutSource": "v9.0.4.54",
+    "source": "http://github.com/ONLYOFFICE/"
   },
   {
     "name": "core-fonts",
